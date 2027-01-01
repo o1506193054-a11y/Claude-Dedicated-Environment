@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Dedicated Environment</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="workspace.js"></script>
+</head>
+<body>
+<div id="workspace">
+  <aside>
+    <div class="brand">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#c05a37"/><path fill="#fff9ef" d="M11 24a13 13 0 0 1 26 0z"/><path stroke="#fff9ef" stroke-width="2.3" stroke-linecap="round" d="M8 28h32M14 33h20M19 38h10"/></svg>
+      <div><strong>Claude</strong><span>Dedicated Environment</span></div>
+    </div>
+    <nav aria-label="Workspace">
+      <button data-page="overview" class="on"><i data-icon="grid"></i>Overview</button>
+      <button data-open><i data-icon="chat"></i>Claude chat<span id="openDot" hidden></span></button>
+      <button data-page="proxy"><i data-icon="network"></i>Proxy settings</button>
+      <button data-page="desktop"><i data-icon="desktop"></i>Claude Desktop</button>
+    </nav>
+    <div class="bottom">
+      <button data-page="about"><i data-icon="info"></i>About &amp; updates</button>
+      <p>Independent Windows client<br>Version <span class="version">1.0.0</span></p>
+    </div>
+  </aside>
+  <main>
+   <div class="wrap">
+    <div id="blocked" class="warning" hidden>The saved connection could not be read. Review and save your settings before opening Claude.</div>
+    <section id="overview">
+      <header><h1>Workspace</h1><button class="primary" data-open><span class="verb">Open Claude</span><i data-icon="arrow"></i></button></header>
+      <div class="panorama">
+        <div class="clock">
+          <div class="place"><i data-icon="pin"></i>Washington, DC</div>
+          <div class="time"><span id="time"></span><small id="period"></small></div>
+          <div id="date"></div>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="profile">
+          <div class="row"><h2>Regional profile</h2><i class="lock" data-icon="lock" title="Fixed for the embedded workspace"></i></div>
+          <div class="fact"><i data-icon="clock"></i><div><small>Time zone</small><b>Eastern Time <span class="abbr"></span></b></div><span id="offset" class="tag"></span></div>
+          <div class="fact"><i data-icon="globe"></i><div><small>Language</small><b>English (US)</b></div><span class="tag">en-US</span></div>
+          <div class="fact"><i data-icon="pin"></i><div><small>Browser location</small><b>Washington, DC</b></div></div>
+        </article>
+        <div class="tiles">
+          <button class="tile" data-page="proxy"><span class="square"><i data-icon="network"></i></span><span><b>Connection</b><small id="connectionStatus">Direct connection</small></span><i data-icon="chevron"></i></button>
+          <button class="tile" data-page="desktop"><span class="square olive"><i data-icon="desktop"></i></span><span><b>Claude Desktop</b><small id="desktopStatus">Checking installation</small></span><i data-icon="chevron"></i></button>
+        </div>
+      </div>
+      <p class="footnote"><i data-icon="info"></i>These settings apply to Claude chat here. Browser location does not change your IP address.</p>
+    </section>
+
+    <section id="proxy" hidden>
+      <header><h1>Proxy settings</h1><span class="connectionLabel">Direct</span></header>
+      <article class="panel">
+        <div class="row">
+          <div><h2>Use a proxy</h2><p>Route the embedded chat and update checks through your server.</p></div>
+          <input id="enabled" type="checkbox" role="switch" aria-label="Use a proxy">
+        </div>
+        <form id="settings" autocomplete="off">
+          <fieldset id="fields">
+            <div class="pair endpoint">
+              <label>Proxy server<input id="server" spellcheck="false" maxlength="265" placeholder="https://proxy.example.com" autocomplete="off"></label>
+              <label>Port<input id="port" inputmode="numeric" maxlength="5" placeholder="8080" autocomplete="off"></label>
+            </div>
+            <p class="hint">Enter a host or IP address. Use https:// for an encrypted proxy connection. A plain host uses HTTP.</p>
+            <div class="pair">
+              <label>Username <em>Optional</em><input id="user" spellcheck="false" maxlength="256" placeholder="Username" autocomplete="off"></label>
+              <div><label for="password">Password <em>Optional</em></label><div class="secret"><input id="password" type="password" maxlength="1024" placeholder="Password" autocomplete="new-password"><button type="button" id="reveal" aria-label="Show password" title="Show password"><i data-icon="eye"></i></button></div></div>
+            </div>
+          </fieldset>
+          <div class="subline"><p class="secure"><i data-icon="lock"></i>Encrypted for your Windows account.</p><button type="button" id="forget" class="link" hidden>Remove saved password</button></div>
+          <div id="plain" class="warning" hidden>HTTP proxies can expose your credentials on the network. Use a trusted server and HTTPS when available.</div>
+          <div id="result" role="status" hidden></div>
+          <div class="actions">
+            <button type="button" class="subtle" id="reset">Reset</button>
+            <button type="button" id="test" class="secondary" data-wait>Test connection</button>
+            <button type="submit" class="primary" data-wait>Save changes</button>
+          </div>
+        </form>
+      </article>
+      <p class="footnote"><i data-icon="info"></i>Saving closes the current chat window. Tests use a separate session without your Claude cookies.</p>
+    </section>
+
+    <section id="desktop" hidden>
+      <header><h1>Claude Desktop</h1><button id="scan" class="secondary"><i data-icon="refresh"></i>Refresh</button></header>
+      <article class="panel">
+        <div class="product"><span class="square olive"><i data-icon="desktop"></i></span><div><h2>Claude for Windows</h2><p id="desktopInfo"></p></div></div>
+        <p>The official Anthropic app opens in its own window and uses its own language, time zone and network settings.</p>
+        <div class="group">
+          <button class="primary" data-launch="desktop" id="launchDesktop" hidden>Open Claude Desktop<i data-icon="external"></i></button>
+          <button class="primary" data-launch="store" id="store" hidden>Install from Microsoft Store<i data-icon="external"></i></button>
+          <button class="secondary" data-launch="installer">Official downloads<i data-icon="external"></i></button>
+        </div>
+      </article>
+      <article class="panel">
+        <h2>Desktop updates</h2>
+        <p>Claude Desktop manages its own updates. In the desktop app, choose <strong>Help → Check for Updates</strong> if available. For a Microsoft Store installation, open the Store library to check for updates.</p>
+        <button class="link" data-launch="guide">Read Anthropic’s installation guide<i data-icon="external"></i></button>
+      </article>
+      <div class="row note"><p>To use the fixed US profile, open the embedded chat.</p><button class="secondary" data-open>Claude chat<i data-icon="arrow"></i></button></div>
+    </section>
+
+    <section id="about" hidden>
+      <header><h1>About &amp; updates</h1></header>
+      <article class="panel">
+        <h2>Claude Dedicated Environment</h2>
+        <p>Version <span class="version"></span> · Windows x64</p>
+        <p>This independent app opens claude.ai in a dedicated WebView2 profile. It is not affiliated with Anthropic. Claude delivers web updates directly.</p>
+        <div class="group"><button class="primary" data-wait id="checkUpdates">Check for updates</button><button class="secondary" data-launch="releases">View releases<i data-icon="external"></i></button></div>
+        <p id="updateResult" role="status" hidden></p>
+      </article>
+      <article class="panel">
+        <h2>Workspace data</h2>
+        <p>Eastern Time follows the America/New_York calendar, including daylight saving time. The browser supplies Washington, DC coordinates when claude.ai requests your location. Your IP address and account settings can affect what the service displays.</p>
+        <p>The interface uses US English. If your Claude account uses another language, choose English under <strong>Profile → Language</strong>.</p>
+        <div class="group"><button class="secondary" id="clear" data-wait>Clear browsing data</button><button class="link" data-launch="language">Language help<i data-icon="external"></i></button></div>
+      </article>
+      <div class="group legal"><button class="link" data-launch="source">Source on GitHub<i data-icon="external"></i></button><button class="link" id="notices">Third-party notices</button></div>
+    </section>
+   </div>
+  </main>
+</div>
+<div id="browser" hidden>
+ <div id="toolbar">
+  <button id="leave" title="Back to workspace"><i data-icon="grid"></i>Workspace</button>
+  <div class="divider"></div>
+  <button class="icon" id="navBack" title="Go back" aria-label="Go back" disabled><i data-icon="back"></i></button>
+  <button class="icon" id="reload" title="Reload" aria-label="Reload"><i data-icon="refresh"></i></button>
+  <button class="icon" id="home" title="Claude home" aria-label="Claude home"><i data-icon="home"></i></button>
+  <div id="origin"><i data-icon="lock"></i><span id="host">claude.ai</span></div>
+  <button class="connectionLabel" id="route">Direct</button>
+  <span id="smallTime"></span>
+ </div>
+ <div id="loading"><div class="spinner"></div><h2 id="progress">Checking your workspace</h2><p id="reason">Verifying the language, time zone and browser location.</p><div class="group" id="retryActions" hidden><button class="secondary" id="editRoute">Proxy settings</button><button hidden id="regions" class="secondary" data-launch="regions">Supported countries</button><button class="primary" id="retry">Try again</button></div></div>
+</div>
+<dialog id="modal"><h2 id="modalTitle"></h2><p id="modalText"></p><pre hidden></pre><div class="group"><button id="cancel" class="secondary">Cancel</button><button id="confirm" class="primary">Continue</button></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>
